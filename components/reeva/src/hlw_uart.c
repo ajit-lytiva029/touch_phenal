@@ -183,15 +183,7 @@ static void hlw8032_parse_frame(const uint8_t *buf, light_energy_meter_t *out)
     /* Divide using double to avoid float precision loss at high counts */
     // out->active_energy_kWh = (float)((double)pf_cnt / (double)pulse_per_kwh);  // when keep data type as float
     float energy  = (float)pf_cnt / pulse_per_kwh;
-    out->active_energy_Wh = (uint32_t)(energy * 1000.0);    // calculate energy in watt-hour
-    if (out->active_power > 0)
-    {
-        out->apparent_energy_VAh = (uint32_t)(((uint64_t)out->active_energy_Wh * out->apparent_power) / out->active_power);
-    }
-    else
-    {
-        out->apparent_energy_VAh = 0;
-    }
+    out->active_energy_Wh = (uint32_t)(energy * 1000.0);    // calculate energy in watt-hour 
 
 
     ESP_LOGI(TAG, "-------------------------------------------");
@@ -203,7 +195,6 @@ static void hlw8032_parse_frame(const uint8_t *buf, light_energy_meter_t *out)
     ESP_LOGI(TAG, "pf_cnt       : %lu",      (unsigned long)pf_cnt);
     ESP_LOGI(TAG, "Energy       : %f kWh", energy);
     ESP_LOGI(TAG, "active_energy_wh: %lu wh", out->active_energy_Wh);
-    ESP_LOGI(TAG, "apparent_energy_vah: %lu VAh", out->apparent_energy_VAh);
     ESP_LOGI(TAG, "power factor : %f", pf );
     ESP_LOGI(TAG, "-------------------------------------------");
 }

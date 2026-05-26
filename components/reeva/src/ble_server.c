@@ -571,8 +571,8 @@ static void reeva_light_slc_usage_timer_cb(void *arg)
         save_seconds = 0;
         slc_data.usage_minutes++;
         slc_data.pf_pulse_total = pf_offset + (overflow_count * 65536UL) + (uint32_t)last_pf_reg;
+        slc_data.apparent_energy_VAh += (slc_meter.apparent_power ) / 60; // in VAh
         slc_data.active_energy_Wh = slc_meter.active_energy_Wh;
-        slc_data.apparent_energy_VAh = slc_meter.apparent_energy_VAh;
 
         light_energy_meter_info_store();
         ESP_LOGI(TAG, "Light usage minutes: %ld", slc_data.usage_minutes);
