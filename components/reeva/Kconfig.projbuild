@@ -1,0 +1,140 @@
+menu "REEVA Light Configuration"
+    choice BRAND
+        prompt "Select Brand"
+        default LYTIVA
+        config LYTIVA
+            bool "LYTIVA"
+        config ALLIEE
+            bool "Alliee"
+        config LUMIFIC
+            bool "LUMIFIC"
+        config LUMIQ
+            bool "LUMIQ"
+        config BAJAJ
+            bool "BAJAJ"
+        config OLD_LYTIVA
+            bool "INOXBEE or LYTIVA Commercial"
+    endchoice
+    choice MODULE
+        prompt "Select Module"
+        default ESP32C3F
+        config ESP32C3F
+            bool "ESP32C3F"
+        config WROOM1
+            bool "WROOM1"
+        config WROOM3
+            bool "WROOM3"
+        config WROOM7
+            bool "WROOM7"
+    endchoice
+    choice LIGHT_MODEL
+        prompt "Select Light Model"
+        default CCT100
+        config CCT100
+            bool "CCT100  - CCT light with ESP32C3F module"
+            depends on ESP32C3F
+        config CVCCT
+            bool "CV-CCT Driver with ESP32C3F module"
+            depends on ESP32C3F
+        config DIMMER
+            bool "STS100 Dimmer light with ESP32C3F module"
+            depends on ESP32C3F
+        config DIMMER_COB
+            bool "Dimmer on CCT Driver with ESP32C3F module"
+            depends on ESP32C3F
+        config RGB
+            bool "RGB Light with ESP32C3F module"
+            depends on ESP32C3F
+        config CCT100_WROOM1
+            bool "CCT100  - CCT light with WROOM1 module"
+            depends on WROOM1
+        config CVCCT_WROOM1
+            bool "CV-CCT Driver with WROOM1 module"
+            depends on WROOM1
+        config DIMMER_WROOM1
+            bool "STS100 Dimmer light with WROOM1 module"
+            depends on WROOM1
+        config DIMMER_COB_WROOM1
+            bool "Dimmer on CCT Driver with WROOM1 module"
+            depends on WROOM1
+        config RGB_WROOM1
+            bool "RGB Light with WROOM1 module"
+            depends on WROOM1
+        config CCT100_WROOM3
+            bool "CCT100  - CCT light with WROOM3 module"
+            depends on WROOM3
+        config CCT100_WROOM3_2306
+            bool "CCT100  - CCT light with WROOM3 module with 2306 IC"
+            depends on WROOM3
+        config CVCCT_WROOM3
+            bool "CV-CCT Driver with WROOM3 module"
+            depends on WROOM3
+        config DIMMER_WROOM3
+            bool "STS100 Dimmer light with WROOM3 module"
+            depends on WROOM3
+        config EMERGENCY_DIMMER_WROOM3
+            bool "Emergency - Dimmer on CCT Driver with WROOM3 module"
+            depends on WROOM3
+        config DIMMER_COB_WROOM3
+            bool "Dimmer on CCT Driver with WROOM3 module"
+            depends on WROOM3
+        config DIMMER_COB_WROOM3_2306
+            bool "Dimmer on CCT Driver with WROOM3 module with 2306 IC"
+            depends on WROOM3
+        config CCT100_WROOM3_MAGNETIC
+            bool "CCT100  - CCT light with WROOM3 module for magnetic track"
+            depends on WROOM3
+        config DIMMER_WROOM3_MAGNETIC
+            bool "STS100 Dimmer light with WROOM3 module for magnetic track"
+            depends on WROOM3
+        config RGB_WROOM3
+            bool "RGB Light with WROOM3 module"
+            depends on WROOM3
+        config CCT100_WROOM1
+            bool "CCT100  - CCT light with WROOM1 module"
+            depends on WROOM1
+        config CVCCT_WROOM1
+            bool "CV-CCT Driver with WROOM1 module"
+            depends on WROOM1
+        config DIMMER_WROOM1
+            bool "STS100 Dimmer light with WROOM1 module"
+            depends on WROOM1
+        config DIMMER_COB_WROOM1
+            bool "Dimmer on CCT Driver with WROOM1 module"
+            depends on WROOM1
+        config RGB_WROOM1
+            bool "RGB Light with WROOM1 module"
+            depends on WROOM1
+        config CCT100_WROOM7
+            bool "CCT100  - CCT light with WROOM7 module for magnetic track"
+            depends on WROOM7
+        config DIMMER_WROOM7
+            bool "STS100 Dimmer light with WROOM7 module for magnetic track"
+            depends on WROOM7
+        config 0_10V_DRIVER
+            bool "0-10V Driver with Relay - WROOM3 Module"
+            depends on WROOM3
+        config STREET_LIGHT_SLC
+            bool "Street Light Controller - 0-10V Driver with Relay - WROOM3 Module"
+            depends on WROOM3
+    endchoice
+    choice DRIVER_CATEGORY
+        depends on CCT100 || DIMMER_COB || CCT100_WROOM1 || DIMMER_COB_WROOM1 || CCT100_WROOM3 || DIMMER_COB_WROOM3
+        prompt "Select Driver Type"
+        default NON_ISOLATED
+        config ISOLATED
+            bool "ISOLATED Driver"
+        config NON_ISOLATED
+            bool "NON-ISOLATED Driver"
+    endchoice
+    choice PRODUCT_CATEGORY
+        prompt "Select PRODUCT CATEGORY"
+        default BASIC
+        config BASIC
+            bool "BASIC Light"
+        config STANDARD
+            bool "STANDARD Light"
+        config PREMIUM
+            bool "PREMIUM Light"
+    endchoice
+endmenu

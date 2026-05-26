@@ -1,0 +1,15 @@
+menu "REEVA Configuration"
+
+config REEVA_APP_PREFIX
+    string "Prefix ID"
+    default "REEVA"
+    help
+    REEVA client id for connectivity...
+
+config REEVA_MQTT_URL
+    string "MQTT URL"
+    default "mqtts://mqtt.qkwik.com:8883"
+    help
+        URL of the broker to connect to
+        
+endmenu
